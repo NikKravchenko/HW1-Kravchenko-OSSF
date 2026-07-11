@@ -54,15 +54,15 @@ journalctl -u cron --since "1 hour ago" | grep -Ei "Started|Stopped|start|stop"
 
 ```bash
 # 1) Створення bash-скрипта у домашньому каталозі
-cat > ~/myscript.sh << 'EOF'
+cat > /home/trainee/myscript.sh << 'EOF'
 #!/usr/bin/env bash
 while true; do
-  date >> ~/myscript.log
+  date >> /home/trainee/myscript.log
   sleep 1
 done
 EOF
 
-chmod +x ~/myscript.sh
+chmod +x /home/trainee/myscript.sh
 
 # 2) Створення unit-файла сервісу
 sudo tee /etc/systemd/system/myscript.service > /dev/null << 'EOF'
@@ -72,8 +72,8 @@ After=network.target
 
 [Service]
 Type=simple
-User=<your_user>
-ExecStart=/home/<your_user>/myscript.sh
+User=trainee
+ExecStart=/home/trainee/myscript.sh
 Restart=always
 RestartSec=1
 
@@ -87,5 +87,5 @@ sudo systemctl enable --now myscript.service
 
 # 4) Перевірка статусу і наявності записів у файлі
 systemctl status myscript.service
-tail -n 10 ~/myscript.log
+tail -n 10 /home/trainee/myscript.log
 ```
